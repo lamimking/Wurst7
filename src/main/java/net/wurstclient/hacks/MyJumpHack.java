@@ -39,4 +39,4 @@ public final class MyJumpHack extends Hack implements UpdateListener
 		if(MC.player.onGround())
 			MC.player.jumpFromGround();
 	}
-}github.com/lamimking/Wurst7/edit/mc1-21-11/src/main/java/net/wurstclient/hacks/MaceSwapHack.java
+}
