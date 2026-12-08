@@ -7,73 +7,36 @@
  */
 package net.wurstclient.hacks;
 
-import net.minecraft.client.player.LocalPlayer;
 import net.wurstclient.Category;
 import net.wurstclient.SearchTags;
 import net.wurstclient.events.UpdateListener;
 import net.wurstclient.hack.Hack;
-import net.wurstclient.settings.CheckboxSetting;
 
-@SearchTags({"auto sprint"})
+@SearchTags({"my jump", "auto jump"})
 public final class MyJumpHack extends Hack implements UpdateListener
 {
-	private final CheckboxSetting allDirections =
-		new CheckboxSetting("Omnidirectional Sprint",
-			"Sprint in all directions, not just forward.", false);
-	
-	private final CheckboxSetting hungry = new CheckboxSetting("Hungry Sprint",
-		"Sprint even on low hunger.", false);
-	
 	public MyJumpHack()
 	{
-		super("AutoSprint");
+		super("MyJump");
 		setCategory(Category.MOVEMENT);
-		addSetting(allDirections);
-		addSetting(hungry);
 	}
-	
+
 	@Override
 	protected void onEnable()
 	{
 		EVENTS.add(UpdateListener.class, this);
 	}
-	
+
 	@Override
 	protected void onDisable()
 	{
 		EVENTS.remove(UpdateListener.class, this);
 	}
-	
+
 	@Override
-	public void onUpdate()if(MC.player.isOnGround())
-	MC.player.jump();
+	public void onUpdate()
 	{
-		LocalPlayer player = MC.player;
-		if(player.horizontalCollision || player.isShiftKeyDown())
-			return;
-		
-		if(player.isSwimming())
-			return;
-		
-		if(player.isUnderWater() && !player.getAbilities().flying)
-			return;
-		
-		if(!allDirections.isChecked() && player.zza <= 0)
-			return;
-		
-		if(player.input.getMoveVector().length() <= 1e-5F)
-			return;
-		
-		player.setSprinting(true);
+		if(MC.player.onGround())
+			MC.player.jumpFromGround();
 	}
-	
-	public boolean shouldOmniSprint()
-	{
-		return isEnabled() && allDirections.isChecked();
-	}
-	
-	public boolean shouldSprintHungry()
-	{
-		return isEnabled() && hungry.isChecked();
-	}
-}
+}github.com/lamimking/Wurst7/edit/mc1-21-11/src/main/java/net/wurstclient/hacks/MaceSwapHack.java
