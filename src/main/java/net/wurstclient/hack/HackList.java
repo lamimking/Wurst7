@@ -59,6 +59,8 @@ public final class HackList implements UpdateListener
 	public final AutoSignHack autoSignHack = new AutoSignHack();
 	public final AutoSoupHack autoSoupHack = new AutoSoupHack();
 	public final AutoSprintHack autoSprintHack = new AutoSprintHack();
+    public final MyJumpHack myJumpHack = new MyJumpHack();
+	public final MaceSwapHack maceSwapHack = new MaceSwapHack();
 	public final AutoStealHack autoStealHack = new AutoStealHack();
 	public final AutoSwimHack autoSwimHack = new AutoSwimHack();
 	public final AutoSwitchHack autoSwitchHack = new AutoSwitchHack();
